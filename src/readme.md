@@ -8,4 +8,8 @@ and second is /flip layout it will in eng and arabic keyboards gonna be like thi
                 /flip layout مخم it will be lol and vice versa
                 /flip layout gh it will be لا 
                 
+
+and heres a link for it on a channel in slack where u can test it https://hackclub.enterprise.slack.com/archives/C0D06967878
+
+
 that abt sums it up for now bye!! :)
