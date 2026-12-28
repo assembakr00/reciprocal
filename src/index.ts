@@ -36,29 +36,34 @@ const startApp = async () => {
 
   app.command("/flip", async ({ command, ack, respond }) => {
     await ack();
-    const text = command.text.trim();
+    let text = command.text.trim();
+    const makePublic = /(?:^|\s)pub$/.test(text);
+
+    if (makePublic) {
+      text = text.replace(/(?:^|\s)pub$/, "").trim();
+    }
+
+    let output: string;
 
     if (!text) {
-      await respond("Use `/flip text` to reverse each word or `/flip layout text` to switch keyboard layouts.");
-      return;
-    }
-
-    if (text === "layout" || text.startsWith("layout ")) {
+      output = "Use `/flip text` to reverse each word or `/flip layout text` to switch keyboard layouts.";
+    } else if (text === "layout" || text.startsWith("layout ")) {
       const layoutText = text.slice("layout".length).trim();
-      await respond(
+      output =
         layoutText
           ? convertLayout(layoutText)
-          : "Add text after `layout` to switch keyboard layouts.",
-      );
-      return;
-    }
-
-    await respond(
-      text
+          : "Add text after `layout` to switch keyboard layouts.";
+    } else {
+      output = text
         .split(" ")
         .map((word) => [...word].reverse().join(""))
-        .join(" "),
-    );
+        .join(" ");
+    }
+
+    await respond({
+      text: output,
+      response_type: makePublic ? "in_channel" : "ephemeral",
+    });
   });
 
   await app.start(process.env.PORT || 3000);
